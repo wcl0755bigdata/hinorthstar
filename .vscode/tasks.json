@@ -1,0 +1,57 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build and Test on Emulator",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"gradlew.bat assembleDebug && C:\\Users\\god78\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe install -r app\\build\\outputs\\apk\\debug\\app-debug.apk && C:\\Users\\god78\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe emu geo fix 113.0 22.7 && C:\\Users\\god78\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe shell am start -n com.example.hinorthstar/.FlatPolarAxisActivity && timeout /t 3 && C:\\Users\\god78\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe logcat -d | findstr \"平对极轴\""
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Test FlatPolarAxis",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"gradlew.bat assembleDebug && adb install -r app\\build\\outputs\\apk\\debug\\app-debug.apk && adb emu geo fix 113.0 22.7 && adb shell am start -n com.example.hinorthstar/.FlatPolarAxisActivity && timeout /t 3 && adb logcat -d | findstr \"平对极轴\""
+			],
+			"problemMatcher": []
+		},
+		{
+			"label": "Build APK",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"gradlew.bat assembleDebug"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": []
+		},
+		{
+			"label": "Compile APK",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"cd /d c:\\Users\\god78\\Documents\\codearea\\hiNorthstar && gradlew.bat assembleDebug --no-daemon"
+			]
+		},
+		{
+			"label": "Clean and Build APK",
+			"type": "shell",
+			"command": "cmd",
+			"args": [
+				"/c",
+				"cd /d c:\\Users\\god78\\Documents\\codearea\\hiNorthstar && gradlew.bat clean && gradlew.bat assembleDebug"
+			]
+		}
+	]
+}

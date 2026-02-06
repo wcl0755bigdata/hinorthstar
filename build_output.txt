@@ -1,0 +1,5 @@
+cygpath: unknown option -- info
+Try `cygpath --help' for more information.
+./gradlew: line 143: /c/Program: No such file or directory
+错误: 找不到或无法加载主类 clean
+原因: java.lang.ClassNotFoundException: clean
